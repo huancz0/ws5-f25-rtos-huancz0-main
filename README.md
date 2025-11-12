@@ -3,10 +3,9 @@
 # ws5-rtos-skeleton
 
 * Name: Chengzhi Huan
-* GitHub username: huancz
-* GitHub Repository URL: [URL](https://github.com/upenn-embedded/ws5-f25-rtos-huancz0)
+* GitHub username: huancz0
+* GitHub Repository URL: [URL](https://github.com/huancz0/ws5-f25-rtos-huancz0-main)
 * Description of hardware: (embedded hardware, laptop, etc) Laptop， MCU
-
 
 **Part A: Scheduling & FreeRTOS**
 
@@ -15,7 +14,6 @@
 RTOS is a type of computer operating system designed to be small and deterministic. It is useful when a system needs predictable, timely responses to external events.
 
 Unlike general-purpose OSes, RTOS guarantees task execution within strict time limits. Tasks are scheduled by priority. RTOS is lightweight and ideal for resource-constrained devices.
-
 
 **(R2) Where are the CPU clock and Tick rate configured? Does a 16MHz tick rate sound reasonable? Why or why not?**
 
@@ -27,7 +25,6 @@ configTICK_RATE_HZ
 
 No. That would mean 16 million ticks per second. Typical tick rates are 100–1000Hz.
 
-
 **(R3) Briefly explain the purpose of each of the three main files (tasks.c, queue.c, and list.c).**
 
 tasks.c: Core task management.
@@ -35,7 +32,6 @@ tasks.c: Core task management.
 queue.c: Implements queues, semaphores, and mutexes for inter-task communication and synchronization.
 
 list.c: Manages linked lists used by the scheduler.
-
 
 **(R4) What are the possible task states? What transitions are possible? (You may attach a diagram, such as a finite state machine).**
 
@@ -56,11 +52,9 @@ Transitions:
 
 ![1762916718609](image/README/1762916718609.png)
 
-
 **(R5) Which has a higher priority, a task with priority number “5” or a task with priority number “1”?**
 
 priority 5 > priority 1
-
 
 **(R6) What is the required function prototype for all “task” functions (What does each “task” function look like)? What are the parameters needed to create a task?**
 
@@ -83,11 +77,9 @@ Is it necessary:
 
  Yes. It ensures the CPU is never idle and handles cleanup of deleted tasks.
 
-
  **(R8) TaskA is ready and has a priority of 0. It can use as much CPU as is available and assume it is the only task available other than the idle task. What percent of the time would it run?**
 
 100% CPU time
-
 
  **(R9) What does vTaskDelay() do, and how is it different from vTaskSuspend()? From vTaskDelayUntil()?**
 
@@ -97,20 +89,17 @@ vTaskSuspend(): Suspends indefinitely until resumed.
 
 vTaskDelayUntil(): Delays until an absolute tick count.
 
-
  **(R10) What are software timers? Give an example of where a software timer would be useful.**
 
 RTOS-managed timers that call a callback after a set time.
 
 Example: Turn off an LED 5 seconds after it was turned on.
 
-
 **(R11) What are some ways that can help prevent stack overflow in FreeRTOS?**
 
 * Use configCHECK_FOR_STACK_OVERFLOW
 * Keep tasks lean
 * Allocate sufficient stacks size
-
 
  **(R12) How does the scheduler “block” tasks and cause them to be removed from the ready list until an event has occurred?**
 
@@ -120,7 +109,6 @@ Calls vTaskDelay(), xQueueReceive().
 
 Waits for an event or timeout
 
-
  **(R13) In the creation of the tasks the usStackDepth is described to be “the number of words (not bytes!) to allocate for use as the task’s stack”. In their example, a 16 bits wide stack with an assigned depth of 100 means 200 bytes will be allocated for use. How did they get 200?**
 
 usStackDepth = 100 words
@@ -128,7 +116,6 @@ usStackDepth = 100 words
 On a 16-bit system: 1 word = 2 bytes
 
 So: 100 words × 2 bytes = 200 bytes
-
 
 **Part B: Implementation**
 
@@ -144,11 +131,9 @@ So:
 
 Tick rate = 128000 / 2^11 = 62.5Hz, every 16 ms, the FreeRTOS scheduler wakes up, checks task states, and potentially switches context.
 
-
 **(R15) Why are we using the Watchdog Timer (WDT) on board to support task scheduling?**
 
 Watchdog Timer (WDT) is used to generate periodic interrupts for the RTOS tick, and helps maintain consistent task scheduling.
-
 
 **(R16) Is the task set above RM schedulable? Show your work. Draw out the scheduling diagram. If it is not schedulable, adjust Task B’s CPU time to make the set RM schedulable.**
 
@@ -171,7 +156,6 @@ priority
 Task C: Lowest
 priority
 
-
 **(R17) Measure the duty cycle of each task. Is it what you expected? If not, why is there a discrepancy? (Hint: It could have something to do with the vTaskDelayUntil() function. There is more than one possible answer here.)**
 
 Task A → 159.55ms / 884.58ms → 18%（20% ）
@@ -188,8 +172,7 @@ vTaskDelayUntil () schedules the next wake time relative to the original  timest
 
 ![1762917241197](image/README/1762917241197.png)
 
-
-**(R18) How does this affect the schedule? Do any tasks miss their deadlines?** 
+**(R18) How does this affect the schedule? Do any tasks miss their deadlines?**
 
 How does this affect the schedule:
 
@@ -203,9 +186,7 @@ U=0.75 < 0.78 no deadline misses.
 
 So, discrepancies cause jitter/duty cycle distortion, not missed deadlines.
 
-
 **(C1) Save the main file for this section as “partb1.c” when you are ready to submit.**
-
 
 **(R19) How does this affect the schedule? Do any tasks miss their deadlines?**
 
